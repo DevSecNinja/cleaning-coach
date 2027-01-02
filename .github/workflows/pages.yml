@@ -28,7 +28,7 @@ jobs:
       - run: npm test -- --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results.xml
       - name: Publish test results
         if: always()
-        uses: DevSecNinja/.github/actions/test-report@be4ad185104ac024876f6a1db398786a5511d435 # v6.1.0
+        uses: DevSecNinja/.github/actions/test-report@cd97e1aebd6a6a9853f133762c5a5dec04cf162a # v6.5.0
         with:
           paths: test-results.xml
           title: node --test
@@ -48,7 +48,7 @@ jobs:
           cp -R assets data docs src index.html manifest.webmanifest README.md styles.css sw.js dist/
           sed -i "s/__BUILD_VERSION__/${GITHUB_SHA}/g" dist/sw.js
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
       - id: deployment
